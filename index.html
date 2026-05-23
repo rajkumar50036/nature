@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>EcoSphere | Organic Modernism Conservatory</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"/>
+  
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Tailwind Configuration matching DESIGN.md -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // Material 3 style mapping to HSL variables in index.css
+            background: "rgb(var(--color-background))",
+            surface: "rgb(var(--color-surface))",
+            "surface-dim": "rgb(var(--color-surface-dim))",
+            "surface-container": "rgb(var(--color-surface-container))",
+            "surface-container-low": "rgb(var(--color-surface-container-low))",
+            "surface-container-high": "rgb(var(--color-surface-container-high))",
+            "surface-container-highest": "rgb(var(--color-surface-container-highest))",
+            
+            primary: "rgb(var(--color-primary))",
+            "on-primary": "rgb(var(--color-on-primary))",
+            "primary-container": "rgb(var(--color-primary-container))",
+            "on-primary-container": "rgb(var(--color-on-primary-container))",
+            
+            secondary: "rgb(var(--color-secondary))",
+            "on-secondary": "rgb(var(--color-on-secondary))",
+            "secondary-container": "rgb(var(--color-secondary-container))",
+            "on-secondary-container": "rgb(var(--color-on-secondary-container))",
+            
+            tertiary: "rgb(var(--color-tertiary))",
+            accent: "rgb(var(--color-accent))",
+            "accent-bg": "rgb(var(--color-accent-bg))",
+            
+            "on-surface": "rgb(var(--color-text-primary))",
+            "on-surface-variant": "rgb(var(--color-text-secondary))",
+            outline: "rgb(var(--color-outline))",
+            "outline-variant": "rgb(var(--color-outline-variant))",
+          },
+          spacing: {
+            "margin-mobile": "16px",
+            "margin-desktop": "64px",
+            gutter: "24px",
+            unit: "8px",
+            "max-width": "1280px",
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+            sm: "0.25rem",
+            md: "0.75rem",
+            lg: "1rem",
+            xl: "1.5rem",
+            full: "9999px",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Core Design System Stylesheet -->
+  <link rel="stylesheet" href="index.css"/>
+  
+  <style>
+    /* Inline styles for background decoration */
+    .bg-orb {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.12;
+      pointer-events: none;
+      animation: floatOrb 25s infinite alternate ease-in-out;
+    }
+    .bg-orb-primary {
+      background: rgb(var(--color-primary));
+      top: 15%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    .bg-orb-secondary {
+      background: rgb(var(--color-secondary));
+      bottom: 20%;
+      right: 10%;
+      animation-delay: 5s;
+    }
+    .bg-orb-accent {
+      background: rgb(var(--color-accent));
+      top: 50%;
+      left: 60%;
+      animation-delay: 10s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, -40px) scale(1.1); }
+      100% { transform: translate(-40px, 80px) scale(0.9); }
+    }
+    
+    /* Interactive Loader */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgb(var(--color-background));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+    }
+    .loader-ring {
+      width: 64px;
+      height: 64px;
+      border: 3px solid rgba(var(--color-primary), 0.15);
+      border-top-color: rgb(var(--color-primary));
+      border-radius: 50%;
+      animation: spin 1s infinite linear;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Tab switcher classes */
+    .tab-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tab-section.active-tab {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- Floating Decorative Background Orbs -->
+  <div class="bg-orb bg-orb-primary"></div>
+  <div class="bg-orb bg-orb-secondary"></div>
+  <div class="bg-orb bg-orb-accent"></div>
+
+  <!-- Luxury Page Loader -->
+  <div id="page-loader">
+    <div class="flex flex-col items-center gap-6">
+      <div class="loader-ring"></div>
+      <h1 class="font-display text-4xl text-primary font-bold tracking-tight animate-pulse">EcoSphere</h1>
+      <p class="font-sans text-xs tracking-widest text-on-surface-variant uppercase opacity-75">Entering Digital Conservatory</p>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification System -->
+  <div id="toast-container" class="fixed bottom-8 right-8 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="fixed top-0 w-full z-40 bg-background/65 backdrop-blur-md border-b border-outline-variant/10 shadow-sm transition-all duration-500 py-5" id="navbar">
+    <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-1 max-w-max-width mx-auto">
+      
+      <!-- Brand Logo -->
+      <a class="flex items-center gap-2 group cursor-pointer" onclick="switchTab('home')">
+        <span class="material-symbols-outlined text-primary text-3xl transition-transform duration-700 group-hover:rotate-180" data-icon="energy_savings_leaf">energy_savings_leaf</span>
+        <span class="font-display text-2xl md:text-3xl font-bold tracking-tight text-primary">EcoSphere</span>
+      </a>
+      
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a class="nav-link font-sans text-sm font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer active" id="nav-home" onclick="switchTab('home')">Home</a>
+        <a class="nav-link font-sans text-sm font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer" id="nav-gallery" onclick="switchTab('gallery')">Gallery</a>
+        <a class="nav-link font-sans text-sm font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer" id="nav-blog" onclick="switchTab('blog')">Blog</a>
+        <a class="nav-link font-sans text-sm font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer" id="nav-about" onclick="switchTab('about')">About</a>
+      </div>
+      
+      <!-- Trailing Action Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Light/Dark Mode Switcher -->
+        <button class="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant/20 bg-surface/50 hover:bg-surface transition-all text-on-surface-variant hover:text-primary" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <span class="material-symbols-outlined transition-transform duration-500" id="theme-icon">dark_mode</span>
+        </button>
+        
+        <!-- Auth Actions / Profile Context -->
+        <div id="auth-nav-container" class="flex items-center gap-3">
+          <button class="hidden sm:block font-sans text-sm font-semibold text-primary hover:opacity-80 px-4 py-2 transition-opacity" onclick="openModal('modal-login')">Login</button>
+          <button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-bold font-sans text-sm shadow-sm transition-all hover:scale-[1.03] shimmer-btn" onclick="openModal('modal-signup')">Sign Up</button>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="md:hidden w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant/20 bg-surface/50 hover:bg-surface transition-all text-on-surface" onclick="toggleMobileMenu()" aria-label="Open Navigation Menu">
+          <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Dropdown -->
+    <div id="mobile-drawer" class="hidden md:hidden absolute top-full left-0 w-full bg-surface/95 backdrop-blur-xl border-b border-outline-variant/20 py-6 px-margin-mobile flex flex-col gap-4 animate-scale-in">
+      <a class="font-sans text-lg font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-2 border-b border-outline-variant/10" onclick="switchTab('home'); toggleMobileMenu()">Home</a>
+      <a class="font-sans text-lg font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-2 border-b border-outline-variant/10" onclick="switchTab('gallery'); toggleMobileMenu()">Gallery</a>
+      <a class="font-sans text-lg font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-2 border-b border-outline-variant/10" onclick="switchTab('blog'); toggleMobileMenu()">Blog</a>
+      <a class="font-sans text-lg font-medium text-on-surface-variant hover:text-primary transition-colors cursor-pointer py-2 border-b border-outline-variant/10" onclick="switchTab('about'); toggleMobileMenu()">About</a>
+      <div class="flex flex-col gap-2 pt-2" id="auth-mobile-container">
+        <button class="w-full text-center border border-outline/20 font-sans text-base font-bold text-primary py-3 rounded-lg hover:bg-surface-container" onclick="openModal('modal-login'); toggleMobileMenu()">Login</button>
+        <button class="w-full text-center bg-primary text-on-primary font-sans text-base font-bold py-3 rounded-lg shimmer-btn" onclick="openModal('modal-signup'); toggleMobileMenu()">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT SECTIONS ==================== -->
+  <main class="pt-28 min-h-screen">
+
+    <!-- ==================== 1. HOME TAB ==================== -->
+    <section id="tab-home" class="tab-section active-tab max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-10">
+      
+      <!-- Immersive Editorial Hero -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center min-h-[70vh] mb-24">
+        <div class="lg:col-span-7 space-y-8 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent-bg text-accent font-sans text-xs font-bold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+            A Digital Conservatory for Earth
+          </div>
+          <h2 class="font-display text-5xl md:text-7xl font-bold tracking-tight text-primary leading-[1.1] md:leading-[1.05]">
+            Where Technology <br/>Meets the <span class="italic text-secondary font-medium font-display">Wilderness</span>.
+          </h2>
+          <p class="font-sans text-lg md:text-xl text-on-surface-variant max-w-xl leading-relaxed">
+            EcoSphere synthesizes organic aesthetics and environmental technology. Explore, document, and conserve the delicate structures of the natural world with a sophisticated global community.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+            <button class="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 rounded-xl font-bold font-sans text-base transition-all hover:scale-105 shadow-md shimmer-btn" onclick="switchTab('gallery')">
+              Explore Gallery
+            </button>
+            <button class="w-full sm:w-auto bg-transparent border border-secondary text-secondary hover:bg-secondary/5 px-8 py-4 rounded-xl font-bold font-sans text-base transition-all hover:scale-105" onclick="openModal('modal-signup')">
+              Join Our Community
+            </button>
+          </div>
+        </div>
+
+        <!-- Premium Hero Image Frame -->
+        <div class="lg:col-span-5 relative w-full aspect-square md:aspect-[4/3] lg:aspect-square animate-scale-in delay-2">
+          <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-tr from-primary-container/20 to-secondary-container/20 -rotate-3 transition-transform duration-500 hover:rotate-0 botanical-shadow"></div>
+          <div class="relative w-full h-full rounded-[2.5rem] overflow-hidden border border-outline-variant/10 botanical-shadow">
+            <img class="w-full h-full object-cover transition-transform duration-1000 hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs" alt="Tranquil ancient redwood forest"/>
+            <div class="absolute bottom-6 left-6 right-6 p-5 frosted-glass rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="font-display italic text-sm text-on-surface">Curated Showcase</p>
+                <h4 class="font-sans font-bold text-base text-primary">Whispering Pines</h4>
+              </div>
+              <button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:scale-110 transition-transform" onclick="openPhotoDetails(1)" aria-label="View photo details">
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Statistics Counter -->
+      <div class="bg-surface-container-low rounded-3xl p-10 botanical-shadow border border-outline-variant/10 grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 text-center relative overflow-hidden animate-fade-in-up delay-3">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-container/2 via-transparent to-secondary-container/2 pointer-events-none"></div>
+        <div class="space-y-2 border-b md:border-b-0 md:border-r border-outline-variant/10 pb-6 md:pb-0">
+          <h3 class="font-display text-5xl font-bold text-primary" id="stat-photos">6,842</h3>
+          <p class="font-sans text-sm font-semibold tracking-wider text-on-surface-variant uppercase">Ecosystem Snapshots</p>
+        </div>
+        <div class="space-y-2 border-b md:border-b-0 md:border-r border-outline-variant/10 pb-6 md:pb-0">
+          <h3 class="font-display text-5xl font-bold text-primary" id="stat-stewards">24,195</h3>
+          <p class="font-sans text-sm font-semibold tracking-wider text-on-surface-variant uppercase">Certified Stewards</p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-display text-5xl font-bold text-accent" id="stat-co2">120</h3>
+          <p class="font-sans text-sm font-semibold tracking-wider text-on-surface-variant uppercase">Tons of CO₂ Offset</p>
+        </div>
+      </div>
+
+      <!-- Curated Spheres Category Grid -->
+      <div class="mb-24 space-y-12">
+        <div class="text-center space-y-4 max-w-xl mx-auto">
+          <h3 class="font-display text-4xl font-bold text-primary">Curated Spheres</h3>
+          <p class="font-sans text-base text-on-surface-variant">
+            Explore the ecosystem through dedicated portals focused on preservation, botanical details, and scenic splendor.
+          </p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Forest Card -->
+          <div class="group relative aspect-[4/5] rounded-[2rem] overflow-hidden cursor-pointer botanical-shadow transform transition-all duration-500 hover:scale-[1.03]" onclick="switchTab('gallery'); selectFilter('Forests')">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs" alt="Ancient Redwoods Forest"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex flex-col justify-end p-6">
+              <span class="material-symbols-outlined text-white text-3xl mb-2" data-icon="forest">forest</span>
+              <h4 class="font-display text-2xl font-bold text-white mb-1">Forests</h4>
+              <p class="font-sans text-xs text-white/80">Towering canopies & mossy soils</p>
+            </div>
+          </div>
+          <!-- Mountains Card -->
+          <div class="group relative aspect-[4/5] rounded-[2rem] overflow-hidden cursor-pointer botanical-shadow transform transition-all duration-500 hover:scale-[1.03]" onclick="switchTab('gallery'); selectFilter('Mountains')">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E" alt="Snow Mountain Peak"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex flex-col justify-end p-6">
+              <span class="material-symbols-outlined text-white text-3xl mb-2" data-icon="terrain">terrain</span>
+              <h4 class="font-display text-2xl font-bold text-white mb-1">Mountains</h4>
+              <p class="font-sans text-xs text-white/80">Glaciers & elevated ridges</p>
+            </div>
+          </div>
+          <!-- Rivers Card -->
+          <div class="group relative aspect-[4/5] rounded-[2rem] overflow-hidden cursor-pointer botanical-shadow transform transition-all duration-500 hover:scale-[1.03]" onclick="switchTab('gallery'); selectFilter('Rivers')">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs" alt="Crystal River"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex flex-col justify-end p-6">
+              <span class="material-symbols-outlined text-white text-3xl mb-2" data-icon="water_drop">water_drop</span>
+              <h4 class="font-display text-2xl font-bold text-white mb-1">Rivers</h4>
+              <p class="font-sans text-xs text-white/80">Crystalline currents & deep valleys</p>
+            </div>
+          </div>
+          <!-- Wildlife Card -->
+          <div class="group relative aspect-[4/5] rounded-[2rem] overflow-hidden cursor-pointer botanical-shadow transform transition-all duration-500 hover:scale-[1.03]" onclick="switchTab('gallery'); selectFilter('Wildlife')">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U" alt="Wild Stag"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent flex flex-col justify-end p-6">
+              <span class="material-symbols-outlined text-white text-3xl mb-2" data-icon="cruelty_free">cruelty_free</span>
+              <h4 class="font-display text-2xl font-bold text-white mb-1">Wildlife</h4>
+              <p class="font-sans text-xs text-white/80">Gentle sentinels & raw ecosystems</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Immersive Philosophy Quote -->
+      <div class="text-center max-w-3xl mx-auto py-12 border-t border-b border-outline-variant/20 my-16">
+        <span class="material-symbols-outlined text-4xl text-outline mb-4">format_quote</span>
+        <blockquote class="font-display italic text-2xl md:text-3xl text-primary font-medium leading-relaxed">
+          "Nature is not a place to visit. It is home. In organic modernism, our structures frame the wilderness, supporting, protecting, and connecting us without interference."
+        </blockquote>
+        <cite class="block font-sans text-sm font-bold tracking-wider text-on-surface-variant uppercase mt-6 not-italic">
+          — EcoSphere Design Manifesto
+        </cite>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. GALLERY TAB ==================== -->
+    <section id="tab-gallery" class="tab-section max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-10">
+      
+      <!-- Header Section -->
+      <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <h2 class="font-display text-4xl md:text-6xl font-bold text-primary mb-4">Captured Landscapes</h2>
+          <p class="font-sans text-base md:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            A curated digital conservatory of Earth's most breathtaking moments, captured by our global community of environmental stewards.
+          </p>
+        </div>
+        <button class="group flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-xl font-bold font-sans text-base transition-all hover:scale-105 shadow-md shimmer-btn relative overflow-hidden shrink-0" onclick="openModal('modal-upload')">
+          <span class="material-symbols-outlined" data-icon="upload">upload</span>
+          <span>Upload Photo</span>
+        </button>
+      </header>
+
+      <!-- Search & Filter Controls -->
+      <section class="mb-12">
+        <div class="bg-surface-container-low p-2 rounded-2xl flex flex-col lg:flex-row gap-4 items-center botanical-shadow border border-outline-variant/10">
+          <!-- Search input -->
+          <div class="relative w-full lg:flex-1">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+            <input class="w-full bg-transparent border-none focus:ring-0 focus:outline-none pl-12 pr-4 py-3 font-sans text-base text-on-surface placeholder:text-outline" id="gallery-search" placeholder="Search landscapes, authors, or locations..." type="text" oninput="applyGallerySearchFilter()"/>
+          </div>
+          <!-- Category Chips -->
+          <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0 scrollbar-hide" id="filter-container">
+            <span class="font-sans text-sm font-semibold text-outline px-2 hidden lg:inline">Filters:</span>
+            <button class="filter-chip active px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-bold font-sans text-sm whitespace-nowrap transition-all" onclick="selectFilter('All')">All</button>
+            <button class="filter-chip px-6 py-2.5 rounded-full bg-surface hover:bg-surface-container text-on-surface-variant font-medium font-sans text-sm whitespace-nowrap transition-all" onclick="selectFilter('Forests')">Forests</button>
+            <button class="filter-chip px-6 py-2.5 rounded-full bg-surface hover:bg-surface-container text-on-surface-variant font-medium font-sans text-sm whitespace-nowrap transition-all" onclick="selectFilter('Mountains')">Mountains</button>
+            <button class="filter-chip px-6 py-2.5 rounded-full bg-surface hover:bg-surface-container text-on-surface-variant font-medium font-sans text-sm whitespace-nowrap transition-all" onclick="selectFilter('Rivers')">Rivers</button>
+            <button class="filter-chip px-6 py-2.5 rounded-full bg-surface hover:bg-surface-container text-on-surface-variant font-medium font-sans text-sm whitespace-nowrap transition-all" onclick="selectFilter('Wildlife')">Wildlife</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Loading / Masonry Container -->
+      <div id="gallery-masonry" class="masonry-grid w-full">
+        <!-- Dynmically Populated via Javascript -->
+      </div>
+      
+      <!-- Empty Search State -->
+      <div id="gallery-empty" class="hidden flex-col items-center justify-center text-center py-20 gap-4">
+        <span class="material-symbols-outlined text-6xl text-outline opacity-50">landscape</span>
+        <h4 class="font-display text-2xl font-semibold text-primary">No landscapes found</h4>
+        <p class="font-sans text-base text-on-surface-variant max-w-xs">We couldn't find any matches. Try altering your keywords or filters.</p>
+        <button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-xl font-bold font-sans text-sm" onclick="clearFilters()">Reset Filters</button>
+      </div>
+
+      <!-- Load More / Explore More -->
+      <div class="mt-16 flex justify-center" id="load-more-container">
+        <button class="flex items-center gap-3 px-10 py-4 rounded-full border border-outline/20 bg-surface/50 font-bold font-sans text-sm hover:bg-surface transition-all text-primary shadow-sm group hover:border-primary/40" onclick="loadMoreNature()">
+          <span>Explore More Nature</span>
+          <span class="material-symbols-outlined transition-transform group-hover:translate-y-1">expand_more</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==================== 3. BLOG TAB ==================== -->
+    <section id="tab-blog" class="tab-section max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-10">
+      
+      <!-- Header -->
+      <header class="mb-12 max-w-xl">
+        <h2 class="font-display text-4xl md:text-6xl font-bold text-primary mb-4">Environmental Insights</h2>
+        <p class="font-sans text-base md:text-lg text-on-surface-variant leading-relaxed">
+          Deep dives into biological preservation, photography guides, conservation technology, and architectural reflections from our digital conservatory.
+        </p>
+      </header>
+
+      <!-- Editorial Featured Post -->
+      <article class="bg-surface rounded-3xl overflow-hidden border border-outline-variant/10 botanical-shadow grid grid-cols-1 lg:grid-cols-12 gap-0 mb-16 group">
+        <div class="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden">
+          <img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs" alt="Featured Article Forest Image"/>
+          <span class="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-primary text-on-primary font-sans text-xs font-semibold uppercase tracking-wider">Featured Essay</span>
+        </div>
+        <div class="lg:col-span-5 p-8 md:p-12 flex flex-col justify-center gap-6">
+          <div class="flex items-center gap-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+            <span>Conservation</span>
+            <span>•</span>
+            <span>8 min read</span>
+          </div>
+          <h3 class="font-display text-3xl md:text-4xl font-bold text-primary leading-snug group-hover:text-primary-container transition-colors">
+            The Quiet Architecture of Ancient Redwood Forests
+          </h3>
+          <p class="font-sans text-base text-on-surface-variant leading-relaxed">
+            Redwood trees operate on a highly sophisticated root-networking system. Unraveling the cooperative structures that allow these towering giants to sustain winds, erosion, and centuries of climatic cycles.
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-outline-variant/10">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-accent-bg flex items-center justify-center font-display font-bold text-xs text-accent">ER</span>
+              <span class="font-sans text-sm font-semibold text-primary">Elena Rivers</span>
+            </div>
+            <button class="text-secondary font-sans text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors group/btn" onclick="openBlogArticle(1)">
+              <span>Read Essay</span>
+              <span class="material-symbols-outlined text-base transition-transform group-hover/btn:translate-x-1">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Post 1 -->
+        <article class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/10 botanical-shadow group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E" alt="Glacial melt mountains"/>
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center gap-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+                <span>Glaciology</span>
+                <span>•</span>
+                <span>6 min read</span>
+              </div>
+              <h4 class="font-display text-xl md:text-2xl font-bold text-primary leading-snug group-hover:text-secondary transition-colors">
+                Preserving Glacial Runoffs: A High-Altitude Dilemma
+              </h4>
+              <p class="font-sans text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                Glaciers serve as the planet's primary freshwater reserve. Exploring new methods in high-resolution photography used by scientists to record daily shifts in runoffs and density.
+              </p>
+            </div>
+          </div>
+          <div class="p-6 pt-0 flex items-center justify-between border-t border-outline-variant/10 mt-4">
+            <span class="font-sans text-xs text-on-surface-variant">By <strong>Julian Thorne</strong></span>
+            <button class="text-secondary font-sans text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors" onclick="openBlogArticle(2)">
+              <span>Read Article</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 2 -->
+        <article class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/10 botanical-shadow group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs" alt="Autumn valley rivers"/>
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center gap-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+                <span>Color Theory</span>
+                <span>•</span>
+                <span>4 min read</span>
+              </div>
+              <h4 class="font-display text-xl md:text-2xl font-bold text-primary leading-snug group-hover:text-secondary transition-colors">
+                The Color Chemistry of Autumnal River Valleys
+              </h4>
+              <p class="font-sans text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                Why does water appear vibrant turquoise in high-altitude valleys during autumn? Discover the chemical interaction between fallen leaf tannins and suspended limestone sediment particles.
+              </p>
+            </div>
+          </div>
+          <div class="p-6 pt-0 flex items-center justify-between border-t border-outline-variant/10 mt-4">
+            <span class="font-sans text-xs text-on-surface-variant">By <strong>Sarah Jenkins</strong></span>
+            <button class="text-secondary font-sans text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors" onclick="openBlogArticle(3)">
+              <span>Read Article</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/10 botanical-shadow group flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U" alt="Deer portrait in field"/>
+            </div>
+            <div class="p-6 space-y-4">
+              <div class="flex items-center gap-4 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+                <span>Photography</span>
+                <span>•</span>
+                <span>5 min read</span>
+              </div>
+              <h4 class="font-display text-xl md:text-2xl font-bold text-primary leading-snug group-hover:text-secondary transition-colors">
+                Unobtrusive Wildlife Photography: Respecting Boundaries
+              </h4>
+              <p class="font-sans text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+                Capturing wildlife in their natural habitat without disturbing their patterns is an art. Practical field tips on remote triggers, lens choice, and natural masking techniques.
+              </p>
+            </div>
+          </div>
+          <div class="p-6 pt-0 flex items-center justify-between border-t border-outline-variant/10 mt-4">
+            <span class="font-sans text-xs text-on-surface-variant">By <strong>Marco Rossi</strong></span>
+            <button class="text-secondary font-sans text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors" onclick="openBlogArticle(4)">
+              <span>Read Article</span>
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. ABOUT TAB ==================== -->
+    <section id="tab-about" class="tab-section max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-10">
+      
+      <!-- Philosophy Intro Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+        <div class="space-y-6">
+          <span class="font-sans text-xs font-bold uppercase tracking-widest text-accent bg-accent-bg px-3 py-1 rounded-full inline-block">EcoSphere Philosophy</span>
+          <h2 class="font-display text-4xl md:text-5xl font-bold text-primary leading-tight">
+            Restoring Equilibrium Through Visual Conservation.
+          </h2>
+          <p class="font-sans text-base md:text-lg text-on-surface-variant leading-relaxed">
+            Founded under the banner of "Organic Modernism," EcoSphere is designed as a dynamic digital greenhouse. We believe that stunning, professional visual documentation is a primary driver of environmental empathy.
+          </p>
+          <p class="font-sans text-base text-on-surface-variant leading-relaxed">
+            Every photo shared, every species identified, and every comment exchanged helps expand a repository of the Earth's present beauty, motivating resources and funds toward physical preservation initiatives worldwide.
+          </p>
+        </div>
+        <div class="relative w-full aspect-[4/3] rounded-[2rem] overflow-hidden botanical-shadow">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCloRJbLb-LX9aJVlSgqEA_Ui6_gUxza7m1bHCMyPYNiSWakNKssIGmLbipjOj3fQrgYyKHv38YBUD1Q_P5VHt8hm-X22p0Y4ac3qxdVeSS-63p_vZ0pYkS5E786Petx08LheYlqzuC3pi6-fTZxnGnWN6ysErKGIfq6Gh56TRQW5uNdiyhrt_N-LuYlga4gwD_NZGPrn8shAbf4HylMbq4OAv2X67-yNIlVLBTNA1AdmbPU6WcKTIeHFtTmeIM81sajskU0o2W3Ts" alt="Green Leaf Dew Drops"/>
+        </div>
+      </div>
+
+      <!-- Conservation Impact and Metrics -->
+      <div class="bg-surface-container-low p-8 md:p-12 rounded-[2rem] border border-outline-variant/10 botanical-shadow mb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-6">
+            <h3 class="font-display text-3xl font-bold text-primary">Carbon Offsetting & Global Reforestation</h3>
+            <p class="font-sans text-base text-on-surface-variant leading-relaxed">
+              We partner with certified global preservation organizations. For every landscape photo uploaded that receives 100+ likes from our certified stewards, EcoSphere sponsors the planting of 10 native trees in vulnerable bioregions, offsetting digital data storage and server carbon footprints.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <div class="flex items-center gap-2 bg-surface px-4 py-2 rounded-xl border border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary">energy_savings_leaf</span>
+                <span class="font-sans text-sm font-semibold text-primary">12,000+ Trees Planted</span>
+              </div>
+              <div class="flex items-center gap-2 bg-surface px-4 py-2 rounded-xl border border-outline-variant/20">
+                <span class="material-symbols-outlined text-primary">monitoring</span>
+                <span class="font-sans text-sm font-semibold text-primary">100% Verifiable Registry</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-primary text-on-primary rounded-2xl p-8 flex flex-col justify-between aspect-square">
+            <span class="material-symbols-outlined text-4xl text-accent">eco</span>
+            <div class="space-y-2">
+              <h4 class="font-display text-4xl font-bold text-white">100%</h4>
+              <p class="font-sans text-xs tracking-wider text-white/80 uppercase">Carbon Neutral Digital Architecture</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap Timeline -->
+      <div class="space-y-12">
+        <div class="text-center max-w-xl mx-auto space-y-4">
+          <h3 class="font-display text-3xl md:text-4xl font-bold text-primary">Our Journey & Roadmap</h3>
+          <p class="font-sans text-base text-on-surface-variant">
+            How EcoSphere grew from a simple conservation concept to a global platform connecting environmental stewards.
+          </p>
+        </div>
+
+        <div class="relative border-l border-outline-variant/30 pl-8 ml-4 md:ml-auto md:max-w-4xl space-y-12">
+          <!-- Item 1 -->
+          <div class="relative space-y-3">
+            <span class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-background border-4 border-primary flex items-center justify-center"></span>
+            <div class="bg-surface border border-outline-variant/10 rounded-2xl p-6 botanical-shadow max-w-xl">
+              <span class="font-sans text-xs font-bold text-secondary uppercase tracking-widest">Q1 2024</span>
+              <h4 class="font-display text-xl font-bold text-primary mt-1">Foundation & Concept</h4>
+              <p class="font-sans text-sm text-on-surface-variant mt-2 leading-relaxed">
+                Launching the initial EcoSphere design manifest blending high-end digital galleries with local community-action environmental tracking.
+              </p>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="relative space-y-3">
+            <span class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-background border-4 border-primary flex items-center justify-center"></span>
+            <div class="bg-surface border border-outline-variant/10 rounded-2xl p-6 botanical-shadow max-w-xl">
+              <span class="font-sans text-xs font-bold text-secondary uppercase tracking-widest">Q3 2024</span>
+              <h4 class="font-display text-xl font-bold text-primary mt-1">Steward Network Integration</h4>
+              <p class="font-sans text-sm text-on-surface-variant mt-2 leading-relaxed">
+                Opening certified credentials for field botanists, scientific researchers, and environmental photographers to guarantee accurate ecosystem detail logging.
+              </p>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="relative space-y-3">
+            <span class="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-background border-4 border-accent flex items-center justify-center"></span>
+            <div class="bg-surface border border-outline-variant/10 rounded-2xl p-6 botanical-shadow max-w-xl border-l-4 border-l-accent">
+              <span class="font-sans text-xs font-bold text-accent uppercase tracking-widest">Q2 2025 (Active)</span>
+              <h4 class="font-display text-xl font-bold text-primary mt-1">Reforestation Sync Engine</h4>
+              <p class="font-sans text-sm text-on-surface-variant mt-2 leading-relaxed">
+                Releasing automated connections between gallery likes, steward votes, and physically documented planting coordinates in partnership with OneTreePlanted.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-surface-container-highest py-16 border-t border-outline-variant/10 mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+      <div class="space-y-6">
+        <h2 class="font-display text-3xl font-bold text-primary">EcoSphere</h2>
+        <p class="font-sans text-sm text-on-surface-variant leading-relaxed">
+          A sanctuary for the digital soul. We connect nature lovers through high-end professional photography and sustainable insights.
+        </p>
+        <p class="font-sans text-xs text-on-surface-variant/80">© 2026 EcoSphere. Built for the Planet.</p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h3 class="font-sans text-xs font-bold text-primary uppercase tracking-widest">Conservatory Resources</h3>
+        <a class="font-sans text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="switchTab('blog')">Sustainability Essays</a>
+        <a class="font-sans text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="switchTab('about')">Carbon Offsetting Report</a>
+        <a class="font-sans text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="switchTab('gallery')">Explore Biomes Map</a>
+      </div>
+      <div class="flex flex-col gap-6">
+        <h3 class="font-sans text-xs font-bold text-primary uppercase tracking-widest">Stay Connected</h3>
+        <div class="flex gap-4">
+          <a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all border border-outline-variant/15 botanical-shadow" href="#" aria-label="Visit Twitter">
+            <span class="material-symbols-outlined text-lg">public</span>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all border border-outline-variant/15 botanical-shadow" href="#" aria-label="Visit Instagram">
+            <span class="material-symbols-outlined text-lg">photo_camera</span>
+          </a>
+          <a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all border border-outline-variant/15 botanical-shadow" href="#" aria-label="Join Newsletter">
+            <span class="material-symbols-outlined text-lg">mail</span>
+          </a>
+        </div>
+        <p class="font-sans text-xs text-on-surface-variant leading-relaxed">
+          Subscribe to recieve curated quarterly photography prints and reforestation receipts.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE MODALS ==================== -->
+
+  <!-- 1. AUTHENTICATION MODALS (LOGIN) -->
+  <div id="modal-login" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-background/40 backdrop-blur-md transition-all duration-300">
+    <div class="bg-surface rounded-3xl border border-outline-variant/15 max-w-md w-full p-8 botanical-shadow animate-scale-in">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-primary">Welcome Back</h3>
+          <p class="font-sans text-sm text-on-surface-variant">Sign in to your EcoSphere account.</p>
+        </div>
+        <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-on-surface-variant" onclick="closeModal('modal-login')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form class="space-y-4" onsubmit="handleAuthSubmit(event, 'login')">
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="login-email">Email Address</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="email" id="login-email" required placeholder="name@domain.com"/>
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="login-password">Password</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="password" id="login-password" required placeholder="••••••••"/>
+        </div>
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center gap-2 cursor-pointer text-on-surface-variant">
+            <input type="checkbox" class="rounded border-outline/30 text-primary focus:ring-primary h-4 w-4"/>
+            <span>Remember me</span>
+          </label>
+          <a class="text-secondary font-semibold hover:underline cursor-pointer">Forgot Password?</a>
+        </div>
+        <button class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold font-sans text-sm transition-all hover:scale-[1.02] shadow-sm shimmer-btn mt-6" type="submit">
+          Sign In
+        </button>
+      </form>
+      
+      <p class="text-center font-sans text-xs text-on-surface-variant mt-6">
+        Don't have an account? <a class="text-secondary font-bold hover:underline cursor-pointer" onclick="closeModal('modal-login'); openModal('modal-signup')">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 2. AUTHENTICATION MODALS (SIGNUP) -->
+  <div id="modal-signup" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-background/40 backdrop-blur-md transition-all duration-300">
+    <div class="bg-surface rounded-3xl border border-outline-variant/15 max-w-md w-full p-8 botanical-shadow animate-scale-in">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-primary">Join EcoSphere</h3>
+          <p class="font-sans text-sm text-on-surface-variant">Connect with global conservationists today.</p>
+        </div>
+        <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-on-surface-variant" onclick="closeModal('modal-signup')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form class="space-y-4" onsubmit="handleAuthSubmit(event, 'signup')">
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="signup-name">Full Name</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="text" id="signup-name" required placeholder="Alexander Humboldt"/>
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="signup-email">Email Address</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="email" id="signup-email" required placeholder="name@domain.com"/>
+        </div>
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="signup-password">Password</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="password" id="signup-password" required placeholder="Min 8 characters"/>
+        </div>
+        <div class="flex items-start gap-2 pt-1 text-xs text-on-surface-variant leading-relaxed">
+          <input type="checkbox" id="signup-terms" class="rounded border-outline/30 text-primary focus:ring-primary h-4 w-4 mt-0.5" required/>
+          <label for="signup-terms" class="cursor-pointer">
+            I agree to the <a class="text-secondary font-semibold hover:underline">Steward Terms of Use</a> and acknowledge the carbon offsetting agreement.
+          </label>
+        </div>
+        <button class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold font-sans text-sm transition-all hover:scale-[1.02] shadow-sm shimmer-btn mt-6" type="submit">
+          Initialize Steward Profile
+        </button>
+      </form>
+      
+      <p class="text-center font-sans text-xs text-on-surface-variant mt-6">
+        Already have an account? <a class="text-secondary font-bold hover:underline cursor-pointer" onclick="closeModal('modal-signup'); openModal('modal-login')">Sign In</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- 3. PHOTO UPLOAD MODAL -->
+  <div id="modal-upload" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-background/40 backdrop-blur-md transition-all duration-300">
+    <div class="bg-surface rounded-3xl border border-outline-variant/15 max-w-lg w-full p-8 botanical-shadow animate-scale-in">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-primary">Upload Ecosystem Capture</h3>
+          <p class="font-sans text-sm text-on-surface-variant">Share visual evidence of Earth's preservation status.</p>
+        </div>
+        <button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-on-surface-variant" onclick="closeModal('modal-upload')">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      
+      <form class="space-y-4" onsubmit="handlePhotoUploadSubmit(event)">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="upload-title">Capture Title</label>
+            <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="text" id="upload-title" required placeholder="e.g., Autumn Cascade"/>
+          </div>
+          <div>
+            <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="upload-author">Author / Photographer</label>
+            <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="text" id="upload-author" required placeholder="your name or handle"/>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="upload-category">Ecosystem Sphere Category</label>
+            <select class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none appearance-none" id="upload-category" required>
+              <option value="Forests">Forests</option>
+              <option value="Mountains">Mountains</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Wildlife">Wildlife</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="upload-location">Location captured</label>
+            <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="text" id="upload-location" required placeholder="e.g. Olympic National Park, USA"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Capture Image URL</label>
+          <input class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none" type="url" id="upload-url" required placeholder="Enter absolute https URL"/>
+          
+          <div class="mt-2 space-y-1">
+            <span class="text-[11px] text-on-surface-variant opacity-80 block">Or select a stunning sample visual:</span>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="text-[10px] bg-accent-bg text-accent px-2 py-1 rounded border border-accent/20 font-bold" onclick="selectSampleUrl('https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs')">Forest Mist</button>
+              <button type="button" class="text-[10px] bg-accent-bg text-accent px-2 py-1 rounded border border-accent/20 font-bold" onclick="selectSampleUrl('https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E')">Glacier Peak</button>
+              <button type="button" class="text-[10px] bg-accent-bg text-accent px-2 py-1 rounded border border-accent/20 font-bold" onclick="selectSampleUrl('https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs')">Crystalline Fall</button>
+              <button type="button" class="text-[10px] bg-accent-bg text-accent px-2 py-1 rounded border border-accent/20 font-bold" onclick="selectSampleUrl('https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U')">Stag portrait</button>
+              <button type="button" class="text-[10px] bg-accent-bg text-accent px-2 py-1 rounded border border-accent/20 font-bold" onclick="selectSampleUrl('https://lh3.googleusercontent.com/aida-public/AB6AXuCloRJbLb-LX9aJVlSgqEA_Ui6_gUxza7m1bHCMyPYNiSWakNKssIGmLbipjOj3fQrgYyKHv38YBUD1Q_P5VHt8hm-X22p0Y4ac3qxdVeSS-63p_vZ0pYkS5E786Petx08LheYlqzuC3pi6-fTZxnGnWN6ysErKGIfq6Gh56TRQW5uNdiyhrt_N-LuYlga4gwD_NZGPrn8shAbf4HylMbq4OAv2X67-yNIlVLBTNA1AdmbPU6WcKTIeHFtTmeIM81sajskU0o2W3Ts')">Leaf drops</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-sans text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2" for="upload-description">Capture Description</label>
+          <textarea class="w-full bg-surface-container-low border-b-2 border-outline/25 focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 font-sans text-sm transition-all focus:outline-none h-24" id="upload-description" required placeholder="Describe the biological integrity, species present, or climate reflections observed..."></textarea>
+        </div>
+
+        <button class="w-full bg-primary text-on-primary py-3.5 rounded-xl font-bold font-sans text-sm transition-all hover:scale-[1.02] shadow-sm shimmer-btn mt-4" type="submit">
+          Broadcast to Conservatory Registry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. PHOTO DETAIL MODAL -->
+  <div id="modal-details" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-background/40 backdrop-blur-md transition-all duration-300">
+    <!-- Main Modal Frame -->
+    <div class="bg-surface rounded-[2rem] border border-outline-variant/15 max-w-4xl w-full max-h-[90vh] overflow-hidden botanical-shadow grid grid-cols-1 md:grid-cols-12 gap-0 animate-scale-in relative">
+      
+      <!-- Sticky Close Button -->
+      <button class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-background/60 backdrop-blur text-on-surface hover:bg-surface transition-colors flex items-center justify-center" onclick="closeModal('modal-details')">
+        <span class="material-symbols-outlined text-lg">close</span>
+      </button>
+
+      <!-- Image Column (Left) -->
+      <div class="md:col-span-7 relative h-72 md:h-[90vh] bg-surface-dim overflow-hidden">
+        <img class="w-full h-full object-cover" id="detail-img" src="" alt=""/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-6 md:hidden">
+          <h3 class="font-display text-2xl font-bold text-white mb-1" id="detail-title-mob"></h3>
+          <p class="font-sans text-sm text-white/80" id="detail-author-mob"></p>
+        </div>
+      </div>
+
+      <!-- Data Details & Interactive Log Column (Right) -->
+      <div class="md:col-span-5 p-6 md:p-8 flex flex-col justify-between max-h-[90vh] overflow-y-auto">
+        <div class="space-y-6">
+          <!-- Title & Heart bar -->
+          <div class="hidden md:block">
+            <span class="font-sans text-[11px] font-bold text-secondary bg-secondary-container/30 px-3 py-1 rounded-full uppercase tracking-wider" id="detail-category">Forests</span>
+            <h3 class="font-display text-3xl font-bold text-primary mt-3 leading-snug" id="detail-title">Whispering Pines</h3>
+            <p class="font-sans text-sm text-on-surface-variant mt-1" id="detail-author">By Elena Rivers</p>
+          </div>
+          
+          <!-- Quick location info -->
+          <div class="flex items-center gap-2 text-on-surface-secondary text-sm">
+            <span class="material-symbols-outlined text-outline">location_on</span>
+            <span id="detail-location">Olympic National Park, USA</span>
+          </div>
+
+          <!-- Description paragraph -->
+          <p class="font-sans text-sm text-on-surface-variant leading-relaxed" id="detail-description">
+            A sun-drenched ancient forest where golden morning light filters through the dense canopy of towering redwood trees.
+          </p>
+
+          <!-- Technical specifications panel -->
+          <div class="bg-surface-container-low p-4 rounded-xl space-y-3 border border-outline-variant/10 text-xs">
+            <h4 class="font-sans font-bold text-primary uppercase tracking-wider">Technical Data Log</h4>
+            <div class="grid grid-cols-2 gap-3 text-on-surface-variant font-medium">
+              <div>Camera: <strong class="text-primary font-semibold" id="detail-cam">Leica SL2</strong></div>
+              <div>Lens: <strong class="text-primary font-semibold" id="detail-lens">50/2 Summicron-SL</strong></div>
+              <div>Aperture: <strong class="text-primary font-semibold" id="detail-aperture">f/2.8</strong></div>
+              <div>Shutter: <strong class="text-primary font-semibold" id="detail-shutter">1/500s</strong></div>
+              <div>ISO: <strong class="text-primary font-semibold" id="detail-iso">200</strong></div>
+              <div>Captured: <strong class="text-primary font-semibold" id="detail-date">2026-04-12</strong></div>
+            </div>
+          </div>
+
+          <!-- Comments Feed Section -->
+          <div class="space-y-4">
+            <h4 class="font-sans text-xs font-bold text-primary uppercase tracking-wider border-b border-outline-variant/10 pb-2">Steward Commentary (<span id="detail-comment-count">2</span>)</h4>
+            <div class="space-y-3 max-h-48 overflow-y-auto pr-2" id="detail-comments-list">
+              <!-- Dynamically populated comments -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Actions footer (Sticky bottom) -->
+        <div class="pt-6 border-t border-outline-variant/10 mt-6 space-y-4">
+          <!-- Heart Liking trigger -->
+          <div class="flex items-center justify-between">
+            <button class="flex items-center gap-2 group cursor-pointer" onclick="toggleDetailLike()">
+              <span class="material-symbols-outlined text-outline transition-transform duration-300 group-hover:scale-125" id="detail-like-icon">favorite</span>
+              <span class="font-sans text-sm font-semibold text-on-surface-variant"><span id="detail-likes-val">1.2k</span> stewards agreed</span>
+            </button>
+            <span class="text-xs font-semibold text-accent" id="detail-co2-offset-notice">+1 Native tree sponsored</span>
+          </div>
+
+          <!-- New Commentary Form -->
+          <form class="flex gap-2" onsubmit="handleCommentSubmit(event)">
+            <input class="flex-1 bg-surface-container-low border-b border-outline/20 focus:border-primary focus:ring-0 px-4 py-2 text-sm focus:outline-none" type="text" id="new-comment-input" required placeholder="Add steward verification comments..."/>
+            <button class="bg-primary text-on-primary w-10 h-10 rounded-lg flex items-center justify-center shrink-0 hover:scale-105 transition-transform" type="submit" aria-label="Submit Comment">
+              <span class="material-symbols-outlined text-lg">send</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. EDITORIAL BLOG ARTICLE DETAIL MODAL -->
+  <div id="modal-blog" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-background/40 backdrop-blur-md transition-all duration-300">
+    <div class="bg-surface rounded-3xl border border-outline-variant/15 max-w-3xl w-full p-8 max-h-[85vh] overflow-y-auto botanical-shadow animate-scale-in relative">
+      <button class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-on-surface-variant" onclick="closeModal('modal-blog')">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      
+      <article class="space-y-6">
+        <div class="space-y-2">
+          <span class="font-sans text-xs font-bold text-secondary uppercase tracking-widest" id="blog-modal-tag">Conservation</span>
+          <h3 class="font-display text-3xl md:text-4xl font-bold text-primary leading-snug" id="blog-modal-title">Redwood Root Cooperatives</h3>
+          <div class="flex items-center gap-3 text-xs text-on-surface-variant">
+            <span id="blog-modal-author">By Elena Rivers</span>
+            <span>•</span>
+            <span id="blog-modal-readtime">8 min read</span>
+          </div>
+        </div>
+
+        <div class="aspect-[16/9] w-full rounded-2xl overflow-hidden shadow-sm">
+          <img class="w-full h-full object-cover" id="blog-modal-img" src="" alt="Blog image"/>
+        </div>
+
+        <div class="font-sans text-base text-on-surface-variant leading-relaxed space-y-4" id="blog-modal-content">
+          <!-- Dynamic article body -->
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ==================== CORE JAVASCRIPT ENGINE ==================== -->
+  <script>
+    
+    // ==================== SEED DATA ====================
+    const DEFAULT_PHOTOS = [
+      {
+        id: 1,
+        title: "Whispering Pines",
+        author: "Elena Rivers",
+        authorInitials: "ER",
+        category: "Forests",
+        likes: 1205,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs",
+        altText: "Ancient forest in golden mist",
+        location: "Olympic National Park, USA",
+        date: "2026-04-12",
+        camera: "Leica M11",
+        lens: "Summilux 35mm f/1.4",
+        aperture: "f/1.4",
+        shutterSpeed: "1/250s",
+        iso: "64",
+        description: "A sun-drenched ancient forest where golden morning light filters through the dense canopy of towering redwood trees. The air is thick with mist, creating a soft, ethereal glow. This captures a quiet moment of ecological resilience.",
+        comments: [
+          { user: "Steward Jenkins", text: "Stunning light entry. Reminds me of the Redwood preserve near Mendocino." },
+          { user: "Biologist Thorne", text: "You can see the high moisture holding capabilities of these specific canopies." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Peak Solitude",
+        author: "Julian Thorne",
+        authorInitials: "JT",
+        category: "Mountains",
+        likes: 842,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E",
+        altText: "Mountain peaks above clouds at dawn",
+        location: "Fitz Roy Range, Patagonia",
+        date: "2026-02-28",
+        camera: "Sony A7R V",
+        lens: "FE 24-70mm f/2.8 GM II",
+        aperture: "f/8.0",
+        shutterSpeed: "1/125s",
+        iso: "100",
+        description: "Majestic snow-capped mountain peaks piercing through a sea of low-lying clouds at dawn. The sky is painted with delicate streaks of pale pink and cool lavender. High-altitude details highlighting pristine glacial ridges.",
+        comments: [
+          { user: "Elena Rivers", text: "Superb contrast on the rock face. The granite has so much tactile character." },
+          { user: "Hiker Rossi", text: "Epic climb. Glad someone captured it from this precise viewpoint." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Azure Currents",
+        author: "Sarah Jenkins",
+        authorInitials: "SJ",
+        category: "Rivers",
+        likes: 2430,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs",
+        altText: "Clear turquoise river in autumn valley",
+        location: "Soca Valley, Slovenia",
+        date: "2025-10-18",
+        camera: "Fujifilm GFX 100S",
+        lens: "GF 32-64mm f/4 R LM",
+        aperture: "f/5.6",
+        shutterSpeed: "1/15s (Polarized)",
+        iso: "80",
+        description: "A crystalline turquoise river winding through a vibrant autumnal valley. The surrounding foliage is a rich tapestry of crimson, burnt orange, and deep gold. Polished pebbles visible in the deep transparent pools.",
+        comments: [
+          { user: "Ecolover Ross", text: "The water transparency indicates exceptionally low sediment contamination!" },
+          { user: "Ana Belén", text: "Magical fall tones. Truly exceptional resolution." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Gentle Sentinel",
+        author: "Marco Rossi",
+        authorInitials: "MR",
+        category: "Wildlife",
+        likes: 3105,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U",
+        altText: "Stag in golden sunlit field",
+        location: "Gran Paradiso, Italy",
+        date: "2026-05-01",
+        camera: "Canon EOS R3",
+        lens: "RF 400mm f/2.8 L IS",
+        aperture: "f/2.8",
+        shutterSpeed: "1/800s",
+        iso: "400",
+        description: "An intimate portrait of a majestic deer standing in a sunlit meadow during the golden hour. The background is softly blurred, focusing on the intricate details of the deer's coat and calm, watchful expression.",
+        comments: [
+          { user: "Biologist Thorne", text: "Healthy specimen. Shows the effectiveness of local meadow preservation limits." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Macro Life",
+        author: "Ana Belén",
+        authorInitials: "AB",
+        category: "Forests",
+        likes: 562,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCloRJbLb-LX9aJVlSgqEA_Ui6_gUxza7m1bHCMyPYNiSWakNKssIGmLbipjOj3fQrgYyKHv38YBUD1Q_P5VHt8hm-X22p0Y4ac3qxdVeSS-63p_vZ0pYkS5E786Petx08LheYlqzuC3pi6-fTZxnGnWN6ysErKGIfq6Gh56TRQW5uNdiyhrt_N-LuYlga4gwD_NZGPrn8shAbf4HylMbq4OAv2X67-yNIlVLBTNA1AdmbPU6WcKTIeHFtTmeIM81sajskU0o2W3Ts",
+        altText: "Detailed green leaf with dewdrops",
+        location: "Monteverde Cloud Forest, Costa Rica",
+        date: "2025-11-04",
+        camera: "Sony A7R IV",
+        lens: "90mm f/2.8 Macro G OSS",
+        aperture: "f/5.6",
+        shutterSpeed: "1/200s",
+        iso: "250",
+        description: "Close-up macro shot of a single green leaf with morning dewdrops reflecting the surrounding forest canopy. The soft, directional lighting highlights the intricate stomata and vein structures.",
+        comments: [
+          { user: "Forest Guide ER", text: "Remarkable sharpness. You can clearly trace the biological pathway." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Mirror Lake",
+        author: "Kento Yamazaki",
+        authorInitials: "KY",
+        category: "Mountains",
+        likes: 4520,
+        likedByMe: false,
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuAwkBaPowa_uDUn3gxwrwqNd_G4agboE4rVNnQi6V88Wc5rmIdxIFlL8d3TtptSsRGccT590SiKXROoc8ezePGS9OETpZSJwvERcJeJ-Uc38A1AYs90TpKDc0iXaJMHDWKrUJKaVrrd3vbPoIQLxJ5ODapkzqEI81ESD760IT0f4z8yKpl3jvmJYsOhHo_CYOeCvPn0z_5ld0IJI8lJJ30I0bBYYZ-ONegqsbzPiakDgmEH19Gh_-xwhF2UUuOIKPnMZ2CjY1h16IE",
+        altText: "Mirror reflection of mountain and pines in lake",
+        location: "Alps Region, Switzerland",
+        date: "2026-04-30",
+        camera: "Leica Q3",
+        lens: "Summilux 28mm f/1.7 ASPH",
+        aperture: "f/5.6",
+        shutterSpeed: "1/400s",
+        iso: "100",
+        description: "A wide-angle aerial view of a turquoise lake surrounded by dense pine forests and sharp mountain ridges. The water is perfectly still, acting as a mirror for the dramatic cloud formations.",
+        comments: [
+          { user: "Steward Rossi", text: "Absolutely stunning alignment. The wind-still mirror captures the scale perfectly." }
+        ]
+      }
+    ];
+
+    const BLOG_ARTICLES = {
+      1: {
+        title: "The Quiet Architecture of Ancient Redwood Forests",
+        tag: "Conservation",
+        author: "Elena Rivers",
+        readTime: "8 min read",
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs",
+        content: `
+          <p>Redwood trees, specifically Sequoia sempervirens, stand as living monuments of environmental resilience. However, their physical endurance isn't merely a function of individual bark thickness or singular cell strength. Instead, it is an architectural miracle driven by a deep cooperative structure underground.</p>
+          <p>Unlike most deep-penetrating species, redwoods do not grow taproots. Their root systems are shallow, spreading out only 10 to 12 feet deep, but extending horizontally up to 100 feet in all directions. When these horizontal root strands meet the root systems of neighbouring redwoods, they literally entwine and fuse together. This creates an interconnected subterranean grid.</p>
+          <p>This mesh acts as a collective anchor. When severe coastal storms batter a grove, the individual redwood tree does not have to resist the wind alone. Instead, the force is distributed across the root networks of dozens of surrounding giants. The group literally holds each other up.</p>
+          <p>Moreover, this connection facilitates nutritional sharing. Through mycorrhizal fungal networks, trees that receive ample sunlight and groundwater can shuttle glucose and minerals to saplings or distressed, shaded neighbours. The forest operates not as a battlefield of individuals, but as a single cooperative organism—a masterclass in community support that modern human architectural structures strive to emulate.</p>
+        `
+      },
+      2: {
+        title: "Preserving Glacial Runoffs: A High-Altitude Dilemma",
+        tag: "Glaciology",
+        author: "Julian Thorne",
+        readTime: "6 min read",
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E",
+        content: `
+          <p>High-altitude glaciers are the premier freshwater storage towers of the planet. Today, climate changes are accelerating the release of these reserves. While increased runoff initially expands river flows, it ultimately depletes the structural ice caps that feed regional habitats through the dry seasons.</p>
+          <p>To analyze this, environmental stewards and glaciologists use specialized photographic surveys. High-resolution sensors captured on repetitive coordinates allow us to map localized density loss down to the centimetre level. These images serve as empirical proof of the structural degradation of major high-altitude aquifers.</p>
+          <p>By visually documenting the retreat of glaciers like Fitz Roy or the Swiss Alps, we are able to present clear, undeniable evidence to global conservation entities, raising the necessary sponsorships to establish protected micro-regions that guard sensitive runoff pools from excessive thermal degradation and commercial exploitation.</p>
+        `
+      },
+      3: {
+        title: "The Color Chemistry of Autumnal River Valleys",
+        tag: "Color Theory",
+        author: "Sarah Jenkins",
+        readTime: "4 min read",
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs",
+        content: `
+          <p>In mid-autumn, mountain rivers often undergo a striking transformation, turning an intense, vibrant turquoise. This chromatic explosion is a beautiful demonstration of natural chemistry.</p>
+          <p>The secret lies in the interaction between biological decay and geological minerals. As millions of deciduous leaves shed, they release soluble tannins into glacial runoff waters. Concurrently, rapid glacial erosion releases microscopic limestone sediment known as "rock flour".</p>
+          <p>When these limestone particles remain suspended in high-oxygen river rapids, they scatter sunlight in the short-wave blue and green spectrums. The presence of organic leaf acids acts as a natural coagulant, causing particulate structures to cluster, refracting a crystalline turquoise hue. Documenting this phenomenon requires advanced polarization filters to cut surface reflections, revealing the incredible color depth underneath.</p>
+        `
+      },
+      4: {
+        title: "Unobtrusive Wildlife Photography: Respecting Boundaries",
+        tag: "Photography",
+        author: "Marco Rossi",
+        readTime: "5 min read",
+        imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U",
+        content: `
+          <p>True wildlife conservation photography is defined by what you leave behind—or rather, what you do not disrupt. Capturing intimate frames of large fauna, like the alpine stag, requires high technological preparation coupled with extreme patience.</p>
+          <p>Modern stewards utilize quiet-electronic shutters to eliminate the sudden metallic mirror clatter that triggers immediate animal flight. Furthermore, custom camouflage netting that blends both color and scent profile is deployed. The goal is to remain invisible, preventing any heart-rate elevation or nesting disturbance in the subject.</p>
+          <p>By using ultra-telephoto lenses, we can document the physical health of wildlife from hundreds of meters away. This allows us to gather reliable ecosystem observations without conditioning wild animals to human presence, maintaining the natural boundaries necessary for their long-term survival.</p>
+        `
+      }
+    };
+
+    // ==================== SYSTEM STATE VARIABLES ====================
+    let state = {
+      photos: [],
+      selectedCategory: "All",
+      searchQuery: "",
+      currentTheme: "light",
+      currentUser: null,
+      activeTab: "home",
+      selectedPhotoId: null
+    };
+
+    // ==================== LIFECYCLE LOADERS ====================
+    function initEcoSphere() {
+      // 1. Initialize State from LocalStorage or seed defaults
+      loadStateFromLocalStorage();
+      
+      // 2. Render Initial Elements
+      renderGallery();
+      updateThemeUI();
+      updateAuthUI();
+
+      // 3. Page Scroll shrink Navbar effect
+      window.addEventListener("scroll", () => {
+        const nav = document.getElementById("navbar");
+        if (nav) {
+          if (window.scrollY > 30) {
+            nav.classList.remove("py-5");
+            nav.classList.add("py-2.5", "bg-background/80", "shadow-md");
+          } else {
+            nav.classList.add("py-5");
+            nav.classList.remove("py-2.5", "bg-background/80", "shadow-md");
+          }
+        }
+      });
+
+      // 4. Animate Page Loader departure
+      setTimeout(() => {
+        const loader = document.getElementById("page-loader");
+        if (loader) {
+          loader.style.opacity = "0";
+          setTimeout(() => {
+            loader.style.visibility = "hidden";
+            // Trigger first stats counting animation once loaded
+            animateStatsCount();
+          }, 800);
+        }
+      }, 1000);
+    }
+
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      initEcoSphere();
+    } else {
+      window.addEventListener("DOMContentLoaded", initEcoSphere);
+    }
+
+    // ==================== LOCAL STORAGE MANAGMENT ====================
+    function loadStateFromLocalStorage() {
+      // Theme Check
+      const storedTheme = localStorage.getItem("ecosphere_theme");
+      if (storedTheme) {
+        state.currentTheme = storedTheme;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        state.currentTheme = "dark";
+      }
+
+      // Photos check
+      const storedPhotos = localStorage.getItem("ecosphere_photos");
+      if (storedPhotos) {
+        state.photos = JSON.parse(storedPhotos);
+      } else {
+        state.photos = [...DEFAULT_PHOTOS];
+        savePhotosToLocalStorage();
+      }
+
+      // Auth user check
+      const storedUser = localStorage.getItem("ecosphere_user");
+      if (storedUser) {
+        state.currentUser = JSON.parse(storedUser);
+      }
+    }
+
+    function savePhotosToLocalStorage() {
+      localStorage.setItem("ecosphere_photos", JSON.stringify(state.photos));
+    }
+
+    function saveUserToLocalStorage() {
+      if (state.currentUser) {
+        localStorage.setItem("ecosphere_user", JSON.stringify(state.currentUser));
+      } else {
+        localStorage.removeItem("ecosphere_user");
+      }
+    }
+
+    // ==================== TAB MANAGEMENT (CLIENT ROUTER) ====================
+    function switchTab(tabId) {
+      if (tabId === state.activeTab) return;
+      
+      const currentTabEl = document.getElementById(`tab-${state.activeTab}`);
+      const nextTabEl = document.getElementById(`tab-${tabId}`);
+      
+      // Close mobile menu drawer just in case
+      document.getElementById("mobile-drawer").classList.add("hidden");
+
+      if (currentTabEl && nextTabEl) {
+        // Fade Out Current
+        currentTabEl.style.opacity = "0";
+        currentTabEl.style.transform = "translateY(16px)";
+        
+        setTimeout(() => {
+          currentTabEl.classList.remove("active-tab");
+          
+          // Switch navigation visual link active state
+          document.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+          const activeNavLink = document.getElementById(`nav-${tabId}`);
+          if (activeNavLink) activeNavLink.classList.add("active");
+
+          // Transition In Next Tab
+          nextTabEl.classList.add("active-tab");
+          
+          // Small layout reflow trigger (crucial for masonry grid rendering adjustments)
+          if (tabId === 'gallery') {
+            renderGallery();
+          }
+
+          // Trigger layout entrance animation
+          setTimeout(() => {
+            nextTabEl.style.opacity = "1";
+            nextTabEl.style.transform = "translateY(0)";
+            
+            if (tabId === 'home') {
+              animateStatsCount();
+            }
+          }, 50);
+          
+          state.activeTab = tabId;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 400);
+      }
+    }
+
+    // ==================== THEME MANAGEMENT ====================
+    function toggleTheme() {
+      state.currentTheme = state.currentTheme === "light" ? "dark" : "light";
+      localStorage.setItem("ecosphere_theme", state.currentTheme);
+      updateThemeUI();
+      showToast(`Switched to ${state.currentTheme === "light" ? "Light Sage" : "Deep Forest"} theme`, "info");
+    }
+
+    function updateThemeUI() {
+      const html = document.documentElement;
+      const icon = document.getElementById("theme-icon");
+      
+      if (state.currentTheme === "dark") {
+        html.classList.add("dark");
+        html.classList.remove("light");
+        icon.innerHTML = "light_mode";
+        icon.style.transform = "rotate(180deg)";
+      } else {
+        html.classList.add("light");
+        html.classList.remove("dark");
+        icon.innerHTML = "dark_mode";
+        icon.style.transform = "rotate(0deg)";
+      }
+    }
+
+    // ==================== RENDER GALLERY SYSTEM ====================
+    function renderGallery() {
+      const container = document.getElementById("gallery-masonry");
+      const emptyState = document.getElementById("gallery-empty");
+      const loadMoreContainer = document.getElementById("load-more-container");
+      
+      if (!container) return;
+
+      // Filter photos based on state parameters
+      const filtered = state.photos.filter(photo => {
+        const matchesCategory = state.selectedCategory === "All" || photo.category === state.selectedCategory;
+        const matchesSearch = photo.title.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                              photo.author.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                              photo.location.toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+                              photo.description.toLowerCase().includes(state.searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        emptyState.classList.add("flex");
+        loadMoreContainer.classList.add("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      emptyState.classList.remove("flex");
+      loadMoreContainer.classList.remove("hidden");
+
+      // Generate HTML cards
+      let html = "";
+      filtered.forEach((photo, index) => {
+        const isLiked = photo.likedByMe ? "fill-current text-accent" : "";
+        const heartIcon = photo.likedByMe ? "favorite" : "favorite";
+        const weightAttr = photo.likedByMe ? "1" : "0";
+        
+        // Custom stagger entrance delay
+        const delayClass = `delay-${(index % 5) + 1}`;
+        
+        html += `
+          <div class="masonry-item group cursor-pointer animate-fade-in-up ${delayClass}" onclick="openPhotoDetails(${photo.id})">
+            <div class="relative rounded-[1.5rem] overflow-hidden botanical-shadow bg-surface-container border border-outline-variant/10">
+              <img class="w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" src="${photo.imageUrl}" alt="${photo.altText || photo.title}"/>
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                <div class="flex items-center justify-between text-white">
+                  <div>
+                    <p class="font-sans text-xs font-semibold opacity-75">${photo.author}</p>
+                    <h3 class="font-display text-xl font-bold text-white mt-0.5">${photo.title}</h3>
+                  </div>
+                  <div class="flex items-center gap-1 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold">
+                    <span class="material-symbols-outlined text-sm text-accent" style="font-variation-settings: 'FILL' 1">${heartIcon}</span>
+                    <span>${formatLikes(photo.likes)}</span>
+                  </div>
+                </div>
+                <button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/20 text-white py-3 rounded-xl font-bold font-sans text-xs hover:bg-white/30 transition-all transform translate-y-2 group-hover:translate-y-0 duration-300">
+                  View Specifications
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function formatLikes(count) {
+      if (count >= 1000) {
+        return (count / 1000).toFixed(1) + "k";
+      }
+      return count;
+    }
+
+    // ==================== SEARCH & FILTERS ====================
+    function selectFilter(category) {
+      state.selectedCategory = category;
+      
+      // Update chip states
+      const chips = document.querySelectorAll(".filter-chip");
+      chips.forEach(chip => {
+        const text = chip.textContent.trim();
+        if (text === category || (category === "All" && text === "All")) {
+          chip.className = "filter-chip active px-6 py-2.5 rounded-full bg-primary-container text-on-primary-container font-bold font-sans text-sm whitespace-nowrap transition-all";
+        } else {
+          chip.className = "filter-chip px-6 py-2.5 rounded-full bg-surface hover:bg-surface-container text-on-surface-variant font-medium font-sans text-sm whitespace-nowrap transition-all";
+        }
+      });
+
+      renderGallery();
+    }
+
+    function applyGallerySearchFilter() {
+      const input = document.getElementById("gallery-search");
+      state.searchQuery = input.value;
+      renderGallery();
+    }
+
+    function clearFilters() {
+      document.getElementById("gallery-search").value = "";
+      state.searchQuery = "";
+      selectFilter("All");
+    }
+
+    function loadMoreNature() {
+      showToast("Syncing with global biomes database...", "info");
+      setTimeout(() => {
+        showToast("No further records available. Registry fully synchronized.", "success");
+      }, 1000);
+    }
+
+    // ==================== ANIMS & DECORATIONS ====================
+    function animateStatsCount() {
+      const animVal = (elId, target, suffix = "") => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        
+        let start = 0;
+        const duration = 1500;
+        const stepTime = 15;
+        const step = target / (duration / stepTime);
+        
+        const timer = setInterval(() => {
+          start += step;
+          if (start >= target) {
+            el.innerHTML = Math.round(target).toLocaleString() + suffix;
+            clearInterval(timer);
+          } else {
+            el.innerHTML = Math.round(start).toLocaleString() + suffix;
+          }
+        }, stepTime);
+      };
+
+      animVal("stat-photos", 6842);
+      animVal("stat-stewards", 24195);
+      animVal("stat-co2", 120, " Tons");
+    }
+
+    // ==================== AUTHENTICATION ENGINE ====================
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden"; // Lock background scroll
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = ""; // Unlock scroll
+      }
+    }
+
+    function handleAuthSubmit(event, type) {
+      event.preventDefault();
+      
+      const email = type === 'login' ? document.getElementById("login-email").value : document.getElementById("signup-email").value;
+      const name = type === 'signup' ? document.getElementById("signup-name").value : email.split("@")[0];
+
+      state.currentUser = { name, email, avatar: name.substring(0,2).toUpperCase() };
+      saveUserToLocalStorage();
+      updateAuthUI();
+      
+      closeModal(`modal-${type}`);
+      showToast(`Successfully signed in as ${name}`, "success");
+    }
+
+    function updateAuthUI() {
+      const navContainer = document.getElementById("auth-nav-container");
+      const mobileContainer = document.getElementById("auth-mobile-container");
+      
+      if (state.currentUser) {
+        // Authenticated Navbar UI
+        const profileHtml = `
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-accent-bg flex items-center justify-center font-display font-bold text-xs text-accent border border-accent/20 pulse-glow">${state.currentUser.avatar}</span>
+            <div class="hidden lg:block text-left">
+              <p class="text-xs font-semibold text-primary-container leading-none dark:text-primary">${state.currentUser.name}</p>
+              <button class="text-[10px] font-bold text-on-surface-variant hover:text-accent transition-colors" onclick="handleLogout()">Sign Out</button>
+            </div>
+          </div>
+        `;
+        if (navContainer) navContainer.innerHTML = profileHtml;
+        if (mobileContainer) {
+          mobileContainer.innerHTML = `
+            <div class="flex items-center gap-4 p-3 bg-surface-container rounded-xl">
+              <span class="w-12 h-12 rounded-full bg-accent-bg flex items-center justify-center font-display font-bold text-sm text-accent border border-accent/20">${state.currentUser.avatar}</span>
+              <div>
+                <p class="text-base font-bold text-primary">${state.currentUser.name}</p>
+                <button class="text-xs font-bold text-accent" onclick="handleLogout()">Sign Out</button>
+              </div>
+            </div>
+          `;
+        }
+      } else {
+        // Default Signed Out UI
+        const defaultHtml = `
+          <button class="hidden sm:block font-sans text-sm font-semibold text-primary hover:opacity-80 px-4 py-2 transition-opacity" onclick="openModal('modal-login')">Login</button>
+          <button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg font-bold font-sans text-sm shadow-sm transition-all hover:scale-[1.03] shimmer-btn" onclick="openModal('modal-signup')">Sign Up</button>
+        `;
+        if (navContainer) navContainer.innerHTML = defaultHtml;
+        if (mobileContainer) {
+          mobileContainer.innerHTML = `
+            <button class="w-full text-center border border-outline/20 font-sans text-base font-bold text-primary py-3 rounded-lg hover:bg-surface-container" onclick="openModal('modal-login'); toggleMobileMenu()">Login</button>
+            <button class="w-full text-center bg-primary text-on-primary font-sans text-base font-bold py-3 rounded-lg shimmer-btn" onclick="openModal('modal-signup'); toggleMobileMenu()">Sign Up</button>
+          `;
+        }
+      }
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      localStorage.removeItem("ecosphere_user");
+      updateAuthUI();
+      showToast("Signed out of conservatory profile", "info");
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById("mobile-drawer");
+      const icon = document.getElementById("mobile-menu-icon");
+      if (drawer.classList.contains("hidden")) {
+        drawer.classList.remove("hidden");
+        icon.innerHTML = "close";
+      } else {
+        drawer.classList.add("hidden");
+        icon.innerHTML = "menu";
+      }
+    }
+
+    // ==================== PHOTO UPLOAD ENGINE ====================
+    function selectSampleUrl(url) {
+      document.getElementById("upload-url").value = url;
+      showToast("Sample visual frame selected", "info");
+    }
+
+    function handlePhotoUploadSubmit(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("upload-title").value;
+      const author = document.getElementById("upload-author").value;
+      const category = document.getElementById("upload-category").value;
+      const location = document.getElementById("upload-location").value;
+      const imageUrl = document.getElementById("upload-url").value;
+      const description = document.getElementById("upload-description").value;
+
+      const newPhoto = {
+        id: Date.now(), // Generate unique ID
+        title,
+        author,
+        authorInitials: author.substring(0,2).toUpperCase(),
+        category,
+        likes: 0,
+        likedByMe: false,
+        imageUrl,
+        altText: `${title} by ${author}`,
+        location,
+        date: new Date().toISOString().split("T")[0],
+        camera: "Mirrorless Sensor",
+        lens: "Focal prime",
+        aperture: "f/2.8",
+        shutterSpeed: "1/200s",
+        iso: "100",
+        description,
+        comments: []
+      };
+
+      // Add to beginning of photos array
+      state.photos.unshift(newPhoto);
+      savePhotosToLocalStorage();
+      
+      // Reset form and close
+      event.target.reset();
+      closeModal("modal-upload");
+      
+      // Update gallery view
+      renderGallery();
+      
+      // Send dynamic feedback to user
+      showToast(`Broadcast Successful! "${title}" registered.`, "success");
+      
+      // Switch to Gallery tab to see the post instantly!
+      switchTab('gallery');
+    }
+
+    // ==================== PHOTO DETAILS SYSTEM ====================
+    function openPhotoDetails(photoId) {
+      const photo = state.photos.find(p => p.id === photoId);
+      if (!photo) return;
+
+      state.selectedPhotoId = photoId;
+
+      // Populate Elements
+      document.getElementById("detail-img").src = photo.imageUrl;
+      document.getElementById("detail-img").alt = photo.altText || photo.title;
+      
+      document.getElementById("detail-title").innerHTML = photo.title;
+      document.getElementById("detail-title-mob").innerHTML = photo.title;
+      
+      document.getElementById("detail-author").innerHTML = `By ${photo.author}`;
+      document.getElementById("detail-author-mob").innerHTML = `By ${photo.author}`;
+      
+      document.getElementById("detail-category").innerHTML = photo.category;
+      document.getElementById("detail-location").innerHTML = photo.location;
+      document.getElementById("detail-description").innerHTML = photo.description;
+
+      document.getElementById("detail-cam").innerHTML = photo.camera || "Standard Capture";
+      document.getElementById("detail-lens").innerHTML = photo.lens || "Wide Prime";
+      document.getElementById("detail-aperture").innerHTML = photo.aperture || "f/4.0";
+      document.getElementById("detail-shutter").innerHTML = photo.shutterSpeed || "1/125s";
+      document.getElementById("detail-iso").innerHTML = photo.iso || "100";
+      document.getElementById("detail-date").innerHTML = photo.date || "2026-05-23";
+
+      // Render Likes
+      updateLikesUI(photo);
+
+      // Render Commentary
+      renderComments(photo);
+
+      openModal("modal-details");
+    }
+
+    function updateLikesUI(photo) {
+      const heartIcon = document.getElementById("detail-like-icon");
+      const likesVal = document.getElementById("detail-likes-val");
+      const notice = document.getElementById("detail-co2-offset-notice");
+
+      likesVal.innerHTML = formatLikes(photo.likes);
+      
+      if (photo.likedByMe) {
+        heartIcon.innerHTML = "favorite";
+        heartIcon.style.color = "rgb(var(--color-accent))";
+        heartIcon.style.fontVariationSettings = "'FILL' 1";
+        notice.innerHTML = "✔ Native tree sponsored!";
+        notice.classList.remove("text-outline");
+        notice.classList.add("text-accent", "font-bold");
+      } else {
+        heartIcon.innerHTML = "favorite";
+        heartIcon.style.color = "rgb(var(--color-outline))";
+        heartIcon.style.fontVariationSettings = "'FILL' 0";
+        notice.innerHTML = "+1 Native tree sponsored";
+        notice.classList.add("text-outline");
+        notice.classList.remove("text-accent", "font-bold");
+      }
+    }
+
+    function toggleDetailLike() {
+      if (!state.selectedPhotoId) return;
+
+      const photo = state.photos.find(p => p.id === state.selectedPhotoId);
+      if (!photo) return;
+
+      if (photo.likedByMe) {
+        photo.likes--;
+        photo.likedByMe = false;
+        showToast("Withdrew ecological agreement", "info");
+      } else {
+        photo.likes++;
+        photo.likedByMe = true;
+        showToast("Agreed! Reforestation offset registered.", "success");
+      }
+
+      savePhotosToLocalStorage();
+      updateLikesUI(photo);
+      renderGallery(); // Re-sync main grid counts
+    }
+
+    function renderComments(photo) {
+      const container = document.getElementById("detail-comments-list");
+      const countEl = document.getElementById("detail-comment-count");
+      
+      if (!container) return;
+
+      countEl.innerHTML = photo.comments.length;
+
+      if (photo.comments.length === 0) {
+        container.innerHTML = `<p class="text-xs text-on-surface-variant italic opacity-75 py-2">No verifications submitted yet. Be the first to comment!</p>`;
+        return;
+      }
+
+      let html = "";
+      photo.comments.forEach(comment => {
+        const userInitials = comment.user.split(" ").map(w => w[0]).join("").substring(0,2).toUpperCase();
+        html += `
+          <div class="flex gap-3 text-xs bg-surface-container/40 p-3 rounded-lg border border-outline-variant/5">
+            <span class="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-[9px] shrink-0">${userInitials}</span>
+            <div>
+              <p class="font-bold text-primary">${comment.user}</p>
+              <p class="text-on-surface-variant mt-1 leading-relaxed">${comment.text}</p>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      // Scroll to bottom of list
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleCommentSubmit(event) {
+      event.preventDefault();
+
+      if (!state.selectedPhotoId) return;
+
+      const photo = state.photos.find(p => p.id === state.selectedPhotoId);
+      if (!photo) return;
+
+      const input = document.getElementById("new-comment-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      // Author Name mapping
+      const commenterName = state.currentUser ? state.currentUser.name : "Steward Visitor";
+
+      photo.comments.push({
+        user: commenterName,
+        text: text
+      });
+
+      savePhotosToLocalStorage();
+      renderComments(photo);
+      
+      input.value = "";
+      showToast("Comment recorded in conservatory logs", "success");
+    }
+
+    // ==================== BLOG DETAILS ENGINE ====================
+    function openBlogArticle(id) {
+      const article = BLOG_ARTICLES[id];
+      if (!article) return;
+
+      document.getElementById("blog-modal-tag").innerHTML = article.tag;
+      document.getElementById("blog-modal-title").innerHTML = article.title;
+      document.getElementById("blog-modal-author").innerHTML = `By ${article.author}`;
+      document.getElementById("blog-modal-readtime").innerHTML = article.readTime;
+      document.getElementById("blog-modal-img").src = article.imageUrl;
+      document.getElementById("blog-modal-img").alt = article.title;
+      document.getElementById("blog-modal-content").innerHTML = article.content;
+
+      openModal("modal-blog");
+    }
+
+    // ==================== TOAST NOTIFICATION MODULE ====================
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      
+      let typeClasses = "bg-primary text-on-primary";
+      let icon = "done";
+      
+      if (type === "info") {
+        typeClasses = "bg-secondary text-on-secondary";
+        icon = "info";
+      } else if (type === "warning") {
+        typeClasses = "bg-accent-bg text-accent border border-accent/20";
+        icon = "warning";
+      }
+      
+      toast.className = `flex items-center gap-3 px-5 py-4 rounded-xl shadow-lg font-sans text-sm font-semibold pointer-events-auto transition-all duration-500 translate-y-8 opacity-0 ${typeClasses}`;
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-base">${icon}</span>
+        <span>${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      // Trigger slide in
+      setTimeout(() => {
+        toast.classList.remove("translate-y-8", "opacity-0");
+      }, 50);
+
+      // Slide out and remove
+      setTimeout(() => {
+        toast.classList.add("translate-y-[-8px]", "opacity-0");
+        setTimeout(() => {
+          toast.remove();
+        }, 500);
+      }, 3500);
+    }
+
+  </script>
+</body>
+</html>

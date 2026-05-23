@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | EcoSphere</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#0b2013",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed-variant": "#6f3729",
+                    "surface-variant": "#e2e3db",
+                    "on-tertiary": "#ffffff",
+                    "on-surface": "#1a1c18",
+                    "on-background": "#1a1c18",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b4cdb8",
+                    "inverse-on-surface": "#f0f1e9",
+                    "surface-container": "#edefe7",
+                    "surface-dim": "#d9dbd3",
+                    "inverse-surface": "#2f312c",
+                    "on-primary-container": "#819986",
+                    "on-primary-container": "#819986",
+                    "tertiary-container": "#4d1d11",
+                    "on-secondary-container": "#496774",
+                    "tertiary": "#320902",
+                    "surface-bright": "#f9faf2",
+                    "on-tertiary-fixed": "#380d04",
+                    "outline": "#737973",
+                    "primary": "#061b0e",
+                    "secondary-container": "#c5e5f4",
+                    "surface": "#f9faf2",
+                    "outline-variant": "#c3c8c1",
+                    "surface-tint": "#4d6453",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b4cdb8",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f3f4ec",
+                    "secondary-fixed": "#c8e7f7",
+                    "secondary": "#45636f",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb4a2",
+                    "on-primary-fixed-variant": "#364c3c",
+                    "primary-fixed": "#d0e9d4",
+                    "secondary-fixed-dim": "#accbda",
+                    "tertiary-fixed": "#ffdad2",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1b3022",
+                    "on-secondary-fixed": "#001f29",
+                    "on-secondary-fixed-variant": "#2d4b57",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#e8e9e1",
+                    "on-surface-variant": "#434843",
+                    "background": "#f9faf2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "max-width": "1280px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "label-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry { column-count: 3; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        
+        .botanical-shadow {
+            box-shadow: 0 20px 40px -10px rgba(27, 48, 34, 0.05);
+        }
+
+        .shimmer-btn:hover::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 1s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-100%, -100%) rotate(45deg); }
+            100% { transform: translate(100%, 100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
+<a class="font-display-lg text-headline-md md:text-display-lg text-primary" href="#">EcoSphere</a>
+<!-- Desktop Links -->
+<div class="hidden md:flex items-center space-x-unit gap-gutter">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary font-bold transition-colors duration-300" href="#">Gallery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Blog</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">About</a>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-body-md text-body-md text-primary font-bold hover:opacity-80">Login</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-bold font-body-md text-body-md shimmer-btn relative overflow-hidden">Signup</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-16 px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">Captured Landscapes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated digital conservatory of Earth's most breathtaking moments, captured by our global community of environmental stewards.</p>
+</div>
+<button class="group flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-xl font-bold transition-all hover:scale-105 shimmer-btn relative overflow-hidden">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+<span class="font-label-md text-label-md">Upload Photo</span>
+</button>
+</header>
+<!-- Search & Filter Bar -->
+<section class="mb-12">
+<div class="bg-surface-container-low p-2 rounded-2xl flex flex-col lg:flex-row gap-4 items-center botanical-shadow">
+<div class="relative w-full lg:flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 pl-12 pr-4 py-3 font-body-md text-body-md" placeholder="Search landscapes, authors, or locations..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2 w-full lg:w-auto overflow-x-auto pb-2 lg:pb-0 scrollbar-hide">
+<span class="font-label-md text-label-md text-outline px-2 hidden lg:inline">Filters:</span>
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-bold font-label-md text-label-md whitespace-nowrap">All</button>
+<button class="px-6 py-2 rounded-full bg-surface hover:bg-surface-variant transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">Forests</button>
+<button class="px-6 py-2 rounded-full bg-surface hover:bg-surface-variant transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">Mountains</button>
+<button class="px-6 py-2 rounded-full bg-surface hover:bg-surface-variant transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">Rivers</button>
+<button class="px-6 py-2 rounded-full bg-surface hover:bg-surface-variant transition-colors text-on-surface-variant font-label-md text-label-md whitespace-nowrap">Wildlife</button>
+</div>
+</div>
+</section>
+<!-- Masonry Grid -->
+<div class="masonry">
+<!-- Card 1 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sun-drenched ancient forest where golden morning light filters through the dense canopy of towering redwood trees. The air is thick with mist, creating a soft, ethereal glow. The color palette consists of deep forest greens, mossy earth tones, and warm amber light, evoking a sense of tranquil isolation and professional nature photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPuhrNcH5RCRQUU-1K72e_KfyDf3Fr_xh84qEB0E5HG_geYBGvXJaA7hLXdR2KzYC9d4PjwcvnFueuQ1im0_9fR_3xy7adg7WjLirwKZFKcRkGC5LTW2nKCfrtj9bnfDRrFVePK54YVmB-bFiZivutELt1Ol2zRv75TYcyr8MxtngBZyiWS7mnrTTmZxOwy2hPso0TgCv0WD6kLSUMSC5HNQVe2iOrxIvg_c_EMz9IZb7rW4DoKd1fFnQ4rNFWZ1DCFq4LG9b9tVs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Elena Rivers</p>
+<h3 class="font-headline-md text-body-lg font-bold">Whispering Pines</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">1.2k</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Majestic snow-capped mountain peaks piercing through a sea of low-lying clouds at dawn. The sky is painted with delicate streaks of pale pink and cool lavender. This high-altitude scene features crisp details of granite rock faces and soft, diffused light, maintaining a sophisticated, minimalist aesthetic with cool blue and slate tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDehpkx9SufgVRzUNcprL-psrDkhf8rOirqfli3828s-8JKpfHjjJepU9q0Xw5JhMJED9kFNFLCRxUa3l172-OC4tuWsppoYr_CHniQ8iTN5XdL9mKajoYH8x9kPEbxsKzMhunmNpSlA8o7oZW3RdP3ls4lL1N1UHLIwfdM5x4MChrHYjZZDXNuoibaw9U5JIRgNkDv-gUBO6Sy7MDunjAUaTZgEPLOwfmiZRVPNBcHgxX6FgNWPxeTVrhT_fm_lCaZSxNEPJxAZ3E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Julian Thorne</p>
+<h3 class="font-headline-md text-body-lg font-bold">Peak Solitude</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">842</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A crystalline turquoise river winding through a vibrant autumnal valley. The surrounding foliage is a rich tapestry of crimson, burnt orange, and deep gold. Clear, polished river stones are visible through the transparent water. The lighting is bright and crisp, showcasing a modern, professional landscape aesthetic with high contrast and vivid natural colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaws0iszyep-vbfIS7PRwBZSbh--ywb5tFTxN6-3n2kqysBUtB4pMz0T6DTsGt1PWBShzr9uQufTY7_hKTbVWZd5vhDs180riR9z3zmvq5G-F1ZVfMtQg3YGk-JPfK-FHjku36yH9n2xADIkLjT0bGBNy1xfEOEukNQlKixOh55NB0Wo_CSIMX7ixBr64YPo-Ch1s-11LT_BYJvK-VvB8HqJnM5s6zz6THIMgxvzXTstZFom2sS-H0tZNjyF7AaX0kFJRBZfXG8bs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Sarah Jenkins</p>
+<h3 class="font-headline-md text-body-lg font-bold">Azure Currents</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">2.4k</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A intimate portrait of a majestic deer standing in a sunlit meadow during the golden hour. The background is softly blurred, focusing on the intricate details of the deer's fur and calm expression. Warm, amber light bathes the scene, creating a peaceful, organic atmosphere. The style is modern editorial wildlife photography with a palette of soft browns, greens, and gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHOQJ_iW4eE4SStnZpsp0T1LsgiIckCtQQRMDZj1Wss4AoEhi6ufhjdRvKdYHjfoJDR4ncrzYNGEhG9dw8HOj092i4V4uBcmhIFggDUFKSZ7-u5tfEP1Pl56Q85KHd2lK9zg47wFKV4APVMHGqnIfqFZwav6AwlSSgB6H_ZpJsP0n1pgUCNXvGS6xq9L6eU56tGkiOPalpWMDabmsahPnk_zGGs3FRBOWgHC7ZFdAlBp8VMfXERhJYbtph9z1yyvvFQJKhB70650U"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Marco Rossi</p>
+<h3 class="font-headline-md text-body-lg font-bold">Gentle Sentinel</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">3.1k</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close-up macro shot of a single green leaf with morning dewdrops reflecting the surrounding forest. The lighting is soft and directional, highlighting the intricate vein patterns of the leaf. The aesthetic is extremely minimalist and clean, using various shades of moss green and emerald. The image feels tactile and fresh, embodying the organic modernism of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCloRJbLb-LX9aJVlSgqEA_Ui6_gUxza7m1bHCMyPYNiSWakNKssIGmLbipjOj3fQrgYyKHv38YBUD1Q_P5VHt8hm-X22p0Y4ac3qxdVeSS-63p_vZ0pYkS5E786Petx08LheYlqzuC3pi6-fTZxnGnWN6ysErKGIfq6Gh56TRQW5uNdiyhrt_N-LuYlga4gwD_NZGPrn8shAbf4HylMbq4OAv2X67-yNIlVLBTNA1AdmbPU6WcKTIeHFtTmeIM81sajskU0o2W3Ts"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Ana Belén</p>
+<h3 class="font-headline-md text-body-lg font-bold">Macro Life</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">562</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative rounded-2xl overflow-hidden botanical-shadow bg-surface-container">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A wide-angle aerial view of a turquoise lake surrounded by dense pine forests and sharp mountain ridges. The water is perfectly still, acting as a mirror for the dramatic landscape. The lighting is high-key and bright, emphasizing the purity of the environment. The color palette is dominated by vibrant blues, deep greens, and stony greys, creating a professional and expansive visual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwkBaPowa_uDUn3gxwrwqNd_G4agboE4rVNnQi6V88Wc5rmIdxIFlL8d3TtptSsRGccT590SiKXROoc8ezePGS9OETpZSJwvERcJeJ-Uc38A1AYs90TpKDc0iXaJMHDWKrUJKaVrrd3vbPoIQLxJ5ODapkzqEI81ESD760IT0f4z8yKpl3jvmJYsOhHo_CYOeCvPn0z_5ld0IJI8lJJ30I0bBYYZ-ONegqsbzPiakDgmEH19Gh_-xwhF2UUuOIKPnMZ2CjY1h16IE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+<div class="flex items-center justify-between text-on-primary">
+<div>
+<p class="font-label-md text-label-md opacity-80">Kento Yamazki</p>
+<h3 class="font-headline-md text-body-lg font-bold">Mirror Lake</h3>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+<span class="font-label-md text-label-md">4.5k</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-white/20 backdrop-blur-md border border-white/30 text-white py-3 rounded-xl font-bold font-label-md text-label-md hover:bg-white/40 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Load More -->
+<div class="mt-16 flex justify-center">
+<button class="flex items-center gap-3 px-10 py-4 rounded-full border border-outline/20 font-bold font-label-md text-label-md hover:bg-surface-container transition-all">
+<span>Explore More Nature</span>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest py-12 border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-max-width mx-auto">
+<div class="space-y-4">
+<h2 class="font-display-lg text-headline-md text-primary">EcoSphere</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">A sanctuary for the digital soul. We connect nature lovers through high-end professional photography and sustainable insights.</p>
+<p class="font-caption text-caption text-on-surface-variant opacity-80">© 2024 EcoSphere. For the Planet.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Resources</h3>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability Guide</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Partner with Us</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary transition-colors" href="#">Daily Earth Updates</a>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-widest">Stay Connected</h3>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="camera">camera</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2', 'bg-surface/90', 'shadow-md');
+                nav.classList.remove('py-4', 'bg-surface/60');
+            } else {
+                nav.classList.add('py-4', 'bg-surface/60');
+                nav.classList.remove('py-2', 'bg-surface/90', 'shadow-md');
+            }
+        });
+
+        // Filter button active state toggle
+        const filterBtns = document.querySelectorAll('.scrollbar-hide button');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    b.classList.add('bg-surface', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                btn.classList.remove('bg-surface', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>
